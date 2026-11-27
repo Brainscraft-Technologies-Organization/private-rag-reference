@@ -23,3 +23,7 @@ Prepared for Brainscraft Technologies (https://brainscraft.io). Released under t
 ## Test evidence
 
 On 27 November 2026, the supplied seven tests passed with Node.js 22.16.0 and TypeScript 5.8.3. These tests use synthetic fixtures and do not establish production security.
+
+## Engineering guide
+
+Read [How to evaluate permission-aware RAG systems](https://brainscraft.io/blogs/permission-aware-rag-evaluation/) for evaluation metrics, authorization boundaries, and production limitations.
