@@ -1,0 +1,17 @@
+{
+  "name": "brainscraft-private-rag-reference",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Synthetic permission-aware retrieval-stage TypeScript reference; not a production RAG security implementation.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test test.cjs"
+  },
+  "devDependencies": {
+    "typescript": "5.8.3"
+  }
+}

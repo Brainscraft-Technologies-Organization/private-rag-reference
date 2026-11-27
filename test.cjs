@@ -1,0 +1,10 @@
+const {test}=require('node:test'); const assert=require('node:assert/strict'); const {retrieve}=require('./dist/retrieval.js');
+const docs=[{id:'a1',tenant:'a',roles:['staff'],text:'Travel reimbursement policy'}, {id:'a2',tenant:'a',roles:['admin'],text:'Payroll confidential'}, {id:'b1',tenant:'b',roles:['staff'],text:'Travel payroll confidential'}];
+const user={tenant:'a',roles:['staff']};
+test('authorized source attribution',()=>assert.deepEqual(retrieve(user,'travel',docs).evidence,[{sourceId:'a1',excerpt:'Travel reimbursement policy'}]));
+test('cross tenant denied',()=>assert.equal(retrieve({tenant:'c',roles:['staff']},'travel',docs).status,'insufficient_evidence'));
+test('role denied',()=>assert.equal(retrieve(user,'payroll',docs).status,'insufficient_evidence'));
+test('no evidence abstains',()=>assert.equal(retrieve(user,'spaceship',docs).status,'insufficient_evidence'));
+test('empty roles deny',()=>assert.equal(retrieve({tenant:'a',roles:[]},'travel',docs).evidence.length,0));
+test('malformed query rejected',()=>assert.throws(()=>retrieve(user,' ',docs)));
+test('admin access does not cross tenants',()=>assert.deepEqual(retrieve({tenant:'a',roles:['admin']},'payroll',docs).evidence.map(x=>x.sourceId),['a2']));
